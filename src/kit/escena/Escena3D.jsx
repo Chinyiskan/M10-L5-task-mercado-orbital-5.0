@@ -62,7 +62,7 @@ function Nave({ nave, arrastrando, sombras }) {
         casco: nave.casco && <Casco clase={nave.casco.clase} chasis={dChasis} />,
         motor: nave.motor && <Motor clase={nave.motor.clase} chasis={dChasis} />,
         alas: nave.alas && <Alas clase={nave.alas.clase} chasis={dChasis} />,
-        arma: nave.arma && <Arma clase={nave.arma.clase} />,
+        arma: nave.arma && <Arma clase={nave.arma.clase} chasis={dChasis} />,
     };
 
     return (
@@ -218,7 +218,7 @@ function Escena3D({ nave, arrastrando, calidad = "auto" }) {
             </Environment>
             <Fondo />
             <Plataforma y={-(alto + 0.35) * 1.2} largo={largo} />
-            <group scale={1.2}>
+            <group scale={1.3}>
                 <Nave nave={nave} arrastrando={arrastrando} sombras={nivel >= 1} />
             </group>
             <OrbitControls makeDefault enablePan={false} minDistance={4.5} maxDistance={14} maxPolarAngle={Math.PI * 0.55} autoRotate autoRotateSpeed={0.7} enableDamping />
